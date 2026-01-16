@@ -1,0 +1,76 @@
+:root {
+    --primary: #2563eb;
+    --dark: #0f172a;
+    --light-bg: #f1f5f9;
+    --border-radius: 12px;
+}
+
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #94a3b8; margin: 0; }
+
+/* NAVBAR */
+.navbar { height: 70px; background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.logo { font-weight: 800; font-size: 22px; }
+.logo span { color: var(--primary); }
+
+/* LAYOUT */
+.app-container { display: flex; height: calc(100vh - 70px); }
+.editor-panel { width: 450px; background: #fff; padding: 25px; overflow-y: auto; border-right: 1px solid #e2e8f0; }
+.preview-panel { flex: 1; padding: 40px; overflow-y: auto; display: flex; justify-content: center; }
+
+/* FORMULÁRIO MODERNO */
+.step { background: #ffffff; padding: 20px; border-radius: var(--border-radius); margin-bottom: 25px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.step h3 { font-size: 15px; margin-top: 0; color: var(--dark); font-weight: 700; }
+.step-number { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; margin-right: 5px; font-size: 13px; }
+
+/* CAIXAS DE TEXTO REDONDAS */
+input[type="text"], input[type="file"], textarea, select {
+    width: 100%; padding: 12px; margin-top: 10px; border: 1.5px solid #e2e8f0; border-radius: var(--border-radius); 
+    font-size: 14px; transition: border-color 0.3s; background: #fafafa;
+}
+input:focus, textarea:focus { border-color: var(--primary); outline: none; background: #fff; }
+
+/* CAIXA SOBRE FIXA */
+.section-sobre { display: flex; flex-direction: column; }
+.text-fixo { resize: none; height: 180px; }
+
+.btn-add { width: 100%; padding: 12px; background: #eff6ff; color: var(--primary); border: 2px dashed var(--primary); cursor: pointer; border-radius: var(--border-radius); font-weight: bold; margin-top: 10px; }
+.btn-main { background: #22c55e; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s; }
+.btn-main:hover { transform: scale(1.05); }
+
+/* PREVIEW CV */
+.cv-page { width: 210mm; min-height: 297mm; background: #fff; padding: 45px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); color: #334155; }
+.cargo-elegante { font-family: 'Playfair Display', serif; font-weight: 300; font-style: italic; color: var(--primary); letter-spacing: 1px; }
+
+/* MODELO AZUL (MODERNO) */
+.modelo-moderno { --primary: #2563eb; }
+.modelo-moderno .cv-header { border-left: 8px solid var(--primary); padding-left: 20px; border-bottom: none; }
+
+/* MODELO P&B (CLASSICO) */
+.modelo-classico { --primary: #000000; }
+.modelo-classico .cv-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; }
+.modelo-classico .header-content { flex-direction: column; }
+.modelo-classico .cv-foto { margin-right: 0; margin-bottom: 15px; border-color: #000; }
+.modelo-classico h4 { background: #000; color: #fff; padding: 5px 10px; border: none; }
+
+/* MODELO EXECUTIVO */
+.modelo-executivo { --primary: #475569; padding: 60px; }
+.modelo-executivo .cv-header { border: none; text-align: center; }
+.modelo-executivo .cv-body { grid-template-columns: 1fr; }
+
+/* MODELO GEOMÉTRICO */
+.modelo-geometrico { display: flex; padding: 0; }
+.modelo-geometrico .cv-col-left { width: 35%; background: #1e293b; color: #cbd5e1; padding: 40px 25px; }
+.modelo-geometrico .cv-col-left h4 { color: #fff; border-color: #475569; }
+.modelo-geometrico .cv-col-right { width: 65%; padding: 40px 30px; }
+.modelo-geometrico .cv-header { display: none; } /* Nome vai dentro da col-right no geometrico se quiser customizar */
+
+/* AJUSTES GERAIS CV */
+.cv-foto { width: 110px; height: 130px; object-fit: cover; margin-right: 25px; border: 2px solid var(--primary); }
+.foto-round { border-radius: 50%; width: 120px; height: 120px; }
+.header-content { display: flex; align-items: center; }
+.cv-header h1 { margin: 0; font-size: 34px; color: #0f172a; }
+.contato-info { font-size: 11px; color: #64748b; margin-top: 10px; line-height: 1.6; }
+.texto-justificado { text-align: justify; line-height: 1.6; font-size: 13px; white-space: pre-line; margin-top: 10px; }
+.item-cv { margin-bottom: 20px; }
+.inst-meta { margin-top: 4px; display: block; font-size: 12px; color: #64748b; }
