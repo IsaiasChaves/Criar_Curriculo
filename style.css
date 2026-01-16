@@ -1,76 +1,74 @@
 :root {
     --primary: #2563eb;
     --dark: #0f172a;
-    --light-bg: #f1f5f9;
     --border-radius: 12px;
 }
 
 * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
-body { background: #94a3b8; margin: 0; }
+body { background: #94a3b8; margin: 0; overflow-x: hidden; }
 
 /* NAVBAR */
-.navbar { height: 70px; background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-.logo { font-weight: 800; font-size: 22px; }
+.navbar { height: 70px; background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top:0; z-index:100; }
+.logo { font-weight: 800; font-size: 20px; }
 .logo span { color: var(--primary); }
 
-/* LAYOUT */
-.app-container { display: flex; height: calc(100vh - 70px); }
-.editor-panel { width: 450px; background: #fff; padding: 25px; overflow-y: auto; border-right: 1px solid #e2e8f0; }
-.preview-panel { flex: 1; padding: 40px; overflow-y: auto; display: flex; justify-content: center; }
+/* LAYOUT RESPONSIVO */
+.app-container { display: flex; flex-direction: row; height: calc(100vh - 70px); }
 
-/* FORMULÁRIO MODERNO */
-.step { background: #ffffff; padding: 20px; border-radius: var(--border-radius); margin-bottom: 25px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-.step h3 { font-size: 15px; margin-top: 0; color: var(--dark); font-weight: 700; }
-.step-number { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; margin-right: 5px; font-size: 13px; }
-
-/* CAIXAS DE TEXTO REDONDAS */
-input[type="text"], input[type="file"], textarea, select {
-    width: 100%; padding: 12px; margin-top: 10px; border: 1.5px solid #e2e8f0; border-radius: var(--border-radius); 
-    font-size: 14px; transition: border-color 0.3s; background: #fafafa;
+@media (max-width: 900px) {
+    .app-container { flex-direction: column; height: auto; }
+    .editor-panel { width: 100% !important; height: auto !important; border-right: none !important; }
+    .preview-panel { padding: 20px 10px !important; background: #475569 !important; overflow-x: auto; justify-content: flex-start !important; }
+    #cv-folha-container { transform: scale(0.45); transform-origin: top left; width: 210mm; height: 297mm; margin-bottom: -150mm; }
 }
-input:focus, textarea:focus { border-color: var(--primary); outline: none; background: #fff; }
 
-/* CAIXA SOBRE FIXA */
-.section-sobre { display: flex; flex-direction: column; }
-.text-fixo { resize: none; height: 180px; }
+.editor-panel { width: 450px; background: #fff; padding: 20px; overflow-y: auto; border-right: 1px solid #e2e8f0; }
+.preview-panel { flex: 1; padding: 40px; overflow-y: auto; display: flex; justify-content: center; background: #64748b; }
 
-.btn-add { width: 100%; padding: 12px; background: #eff6ff; color: var(--primary); border: 2px dashed var(--primary); cursor: pointer; border-radius: var(--border-radius); font-weight: bold; margin-top: 10px; }
-.btn-main { background: #22c55e; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s; }
-.btn-main:hover { transform: scale(1.05); }
+/* FORMULÁRIO */
+.step { background: #fff; padding: 18px; border-radius: var(--border-radius); margin-bottom: 20px; border: 1px solid #e2e8f0; }
+.step h3 { font-size: 14px; margin-bottom: 12px; color: var(--dark); font-weight: 700; }
+.step-number { background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 6px; margin-right: 5px; font-size: 12px; }
 
-/* PREVIEW CV */
-.cv-page { width: 210mm; min-height: 297mm; background: #fff; padding: 45px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); color: #334155; }
-.cargo-elegante { font-family: 'Playfair Display', serif; font-weight: 300; font-style: italic; color: var(--primary); letter-spacing: 1px; }
+input, textarea, select { width: 100%; padding: 10px; margin-top: 8px; border: 1.5px solid #e2e8f0; border-radius: var(--border-radius); font-size: 13px; }
+.text-fixo { resize: none; height: 140px; }
 
-/* MODELO AZUL (MODERNO) */
-.modelo-moderno { --primary: #2563eb; }
-.modelo-moderno .cv-header { border-left: 8px solid var(--primary); padding-left: 20px; border-bottom: none; }
+.btn-add { width: 100%; padding: 10px; background: #eff6ff; color: var(--primary); border: 2px dashed var(--primary); cursor: pointer; border-radius: 8px; font-weight: bold; margin-top: 8px; }
+.btn-main { background: #22c55e; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
 
-/* MODELO P&B (CLASSICO) */
-.modelo-classico { --primary: #000000; }
-.modelo-classico .cv-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; }
+/* ESTILOS DO CURRÍCULO (A4) */
+#cv-folha { 
+    width: 210mm; 
+    min-height: 296mm; /* Um tiquinho menor que 297mm para evitar quebra de página */
+    height: fit-content;
+    background: #fff; 
+    padding: 40px; 
+    color: #334155; 
+    position: relative;
+    box-sizing: border-box;
+}
+
+.cargo-elegante { font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic; color: var(--primary); font-size: 15px !important; margin-top: 5px !important; }
+.cv-foto { width: 100px; height: 120px; object-fit: cover; margin-right: 25px; border: 2px solid var(--primary); }
+.foto-round { border-radius: 50%; width: 110px; height: 110px; }
+
+.cv-header h1 { margin: 0; font-size: 28px; color: var(--dark); }
+.contato-info { font-size: 10px; color: #64748b; margin-top: 5px; line-height: 1.4; }
+
+.cv-body { display: flex; gap: 25px; margin-top: 20px; }
+.cv-col-left { width: 42%; }
+.cv-col-right { width: 58%; border-left: 1px solid #f1f5f9; padding-left: 18px; }
+
+.grid-lateral { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+h4 { font-size: 10px; color: var(--primary); border-bottom: 1px solid #f1f5f9; padding-bottom: 3px; margin: 12px 0 8px 0; letter-spacing: 1px; text-transform: uppercase; }
+.item-cv { margin-bottom: 12px; font-size: 11.5px; }
+.item-cv b { display: block; color: var(--dark); font-size: 12px; }
+.inst-meta { font-size: 10.5px; color: #64748b; display: block; }
+.texto-justificado { text-align: justify; line-height: 1.4; font-size: 11.5px; white-space: pre-line; }
+
+/* AJUSTES PARA MODELOS */
+.modelo-classico { --primary: #000; }
+.modelo-classico .cv-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 15px; }
 .modelo-classico .header-content { flex-direction: column; }
-.modelo-classico .cv-foto { margin-right: 0; margin-bottom: 15px; border-color: #000; }
-.modelo-classico h4 { background: #000; color: #fff; padding: 5px 10px; border: none; }
-
-/* MODELO EXECUTIVO */
-.modelo-executivo { --primary: #475569; padding: 60px; }
-.modelo-executivo .cv-header { border: none; text-align: center; }
-.modelo-executivo .cv-body { grid-template-columns: 1fr; }
-
-/* MODELO GEOMÉTRICO */
-.modelo-geometrico { display: flex; padding: 0; }
-.modelo-geometrico .cv-col-left { width: 35%; background: #1e293b; color: #cbd5e1; padding: 40px 25px; }
-.modelo-geometrico .cv-col-left h4 { color: #fff; border-color: #475569; }
-.modelo-geometrico .cv-col-right { width: 65%; padding: 40px 30px; }
-.modelo-geometrico .cv-header { display: none; } /* Nome vai dentro da col-right no geometrico se quiser customizar */
-
-/* AJUSTES GERAIS CV */
-.cv-foto { width: 110px; height: 130px; object-fit: cover; margin-right: 25px; border: 2px solid var(--primary); }
-.foto-round { border-radius: 50%; width: 120px; height: 120px; }
-.header-content { display: flex; align-items: center; }
-.cv-header h1 { margin: 0; font-size: 34px; color: #0f172a; }
-.contato-info { font-size: 11px; color: #64748b; margin-top: 10px; line-height: 1.6; }
-.texto-justificado { text-align: justify; line-height: 1.6; font-size: 13px; white-space: pre-line; margin-top: 10px; }
-.item-cv { margin-bottom: 20px; }
-.inst-meta { margin-top: 4px; display: block; font-size: 12px; color: #64748b; }
+.modelo-classico .cv-foto { margin-right: 0; margin-bottom: 10px; }
